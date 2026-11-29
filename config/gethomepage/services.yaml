@@ -229,6 +229,16 @@
         href: https://scrypted.luizfelipefb.com
         server: my-docker
         container: scrypted
+    - Beszel Agent:
+        description: Beszel Agent for Docker Monitoring
+        icon: beszel
+        server: my-docker
+        container: beszel-agent
+    - Telegraf:
+        description: Agent for collecting metrics and events
+        icon: telegraf
+        server: my-docker
+        container: telegraf
 
 - Security:
     - Tinyauth:
@@ -255,11 +265,6 @@
         container: cloudflare-ddns
 
 - Data:
-    - Beszel Agent:
-        description: Beszel Agent for Docker Monitoring
-        icon: beszel
-        server: my-docker
-        container: beszel-agent
     - InfluxDB:
         description: Database
         icon: influxdb
@@ -283,11 +288,16 @@
         icon: postgres
         server: my-docker
         container: postgres
-    - Telegraf:
-        description: Agent for collecting metrics and events
-        icon: telegraf
+    - Seafile MariaDB:
+        description: Database for Seafile
+        icon: mariadb
         server: my-docker
-        container: telegraf
+        container: seafile-mysql
+    - Seafile Memcached:
+        description: Cache for Seafile
+        icon: mdi-memory
+        server: my-docker
+        container: seafile-memcached
 
 - Tools:
     - backrest:
@@ -307,6 +317,12 @@
         href: https://karakeep.luizfelipefb.com
         server: my-docker
         container: karakeep
+    - Seafile:
+        description: File Sync & Sharing
+        icon: seafile
+        href: https://seafile.luizfelipefb.com
+        server: my-docker
+        container: seafile
     - Homepage:
         description: Application Dashboard
         icon: homepage

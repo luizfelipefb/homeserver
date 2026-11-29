@@ -30,6 +30,7 @@ Services marked ✓ in the host network column run with `network_mode: host`, so
 | gethomepage | application dashboard    | 3001      | 3000           |              |
 | karakeep    | bookmarks manager        | 3002      | 3000           |              |
 | pocketbase  | open source db in 1 file | 8093      | 8090           |              |
+| seafile     | file sync and sharing    | 8084      | 80             |              |
 | vaultwarden | password manager         | 8087      | 80             |              |
 
 ## Home Automation

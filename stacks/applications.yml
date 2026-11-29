@@ -103,6 +103,53 @@ services:
       - traefik.http.routers.pocketbase.tls.domains[0].main=${DOMAIN}
       - traefik.http.routers.pocketbase.tls.domains[0].sans=*.${DOMAIN}
 
+  seafile-db:
+    container_name: seafile-mysql
+    image: mariadb:10.11
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${SEAFILE_DB_ROOT_PASSWORD}
+      MYSQL_LOG_CONSOLE: "true"
+      MARIADB_AUTO_UPGRADE: "1"
+      TZ: ${TIMEZONE}
+    volumes:
+      - ${CONFIG}/seafile/db:/var/lib/mysql
+
+  memcached:
+    container_name: seafile-memcached
+    image: memcached:1.6.18
+    restart: always
+    entrypoint: memcached -m 256
+
+  seafile:
+    container_name: seafile
+    image: seafileltd/seafile-mc:11.0-latest
+    restart: always
+    depends_on:
+      - seafile-db
+      - memcached
+    environment:
+      DB_HOST: seafile-db
+      DB_ROOT_PASSWD: ${SEAFILE_DB_ROOT_PASSWORD}
+      TIME_ZONE: ${TIMEZONE}
+      SEAFILE_ADMIN_EMAIL: ${SEAFILE_ADMIN_EMAIL}
+      SEAFILE_ADMIN_PASSWORD: ${SEAFILE_ADMIN_PASSWORD}
+      SEAFILE_SERVER_LETSENCRYPT: "false"
+      FORCE_HTTPS_IN_CONF: "true"
+      SEAFILE_SERVER_HOSTNAME: seafile.${DOMAIN}
+    ports:
+      - 8084:80
+    volumes:
+      - ${CONFIG}/seafile/data:/shared
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.seafile.loadbalancer.server.port=80
+      - traefik.http.routers.seafile.rule=Host(`seafile.${DOMAIN}`)
+      - traefik.http.routers.seafile.entrypoints=websecure
+      - traefik.http.routers.seafile.tls.certResolver=default
+      - traefik.http.routers.seafile.tls.domains[0].main=${DOMAIN}
+      - traefik.http.routers.seafile.tls.domains[0].sans=*.${DOMAIN}
+
   vaultwarden:
     container_name: vaultwarden
     image: vaultwarden/server:latest
