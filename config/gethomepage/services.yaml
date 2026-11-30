@@ -354,12 +354,12 @@
         href: https://minhasvantagens.luizfelipefb.com
         server: my-docker
         container: personal-minhasvantagens
-    - Nutrition:
-        description: Nutrition Tracker
-        icon: https://nutrition.luizfelipefb.com/icon.svg
-        href: https://nutrition.luizfelipefb.com
+    - Fitness:
+        description: Fitness Tracker
+        icon: https://fitness.luizfelipefb.com/icon.svg
+        href: https://fitness.luizfelipefb.com
         server: my-docker
-        container: personal-nutrition
+        container: personal-fitness
     - Workouts:
         description: Workout Tracker
         icon: mdi-dumbbell-#f97316
